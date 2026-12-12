@@ -24,6 +24,30 @@
           "value": "证明将确定每个大于一的正奇整数处的无理性。否证将给出一个大于一的奇整数，使该处取值为有理数。"
         }
       },
+      "review": {
+        "boundary_cases": "The index zero is excluded and would lead to the pole at one. The first admitted index is one, which gives the argument three. Each subsequent index adds two to the argument.",
+        "correspondence": {
+          "conclusion": "For each allowed index, the real number whose complex image equals the zeta value must be irrational.",
+          "correspondence": "The fixed source binds the natural number and its positivity as theorem parameters. The frozen proposition binds them with a universal quantifier and an implication. The explicit natural-to-complex cast preserves the argument, and the explicit real-to-complex cast preserves the equality in the source.",
+          "definitions": "The Riemann zeta function agrees with the Dirichlet series over positive integers at every argument in the stated domain. Its value there is real, and Lean expresses this value through its complex embedding.",
+          "hypotheses": "The condition that n is positive is the only restriction on the natural index. It makes the argument at least three and supplies the convergence condition for the series.",
+          "reviewer": "site-review-2rMBDbFFcS0DNgb2bwqG7g-uM6MHXEfjFTstFj3Csho",
+          "scope": "The universal claim is open in the fixed source. The two identified single values, the result for at least one member of the four-value list, and the infinitude theorem give partial information about the family. Algebraic independence of all odd zeta values would imply the target by restriction to each value.",
+          "source_statement": "The fixed Formal Conjectures file RiemannZetaValues.lean at commit 9bc65daced6ad17f08f3fada894af359ce75c38b states irrational_odd at lines 68–74 for every positive natural index."
+        },
+        "dependencies": "The frozen file imports Mathlib. The correspondence uses Mathlib's zeta series identity on the half-plane with real part greater than one, the natural and real casts into the complex numbers, and the real predicate Irrational.",
+        "domains": "The index is a natural number, the argument and function value are interpreted in the complex numbers, and the witness is a real number outside the image of the rational numbers.",
+        "evidence": {
+          "audit_sha256": "948aa4d86bf56dd6bf311cd4ddfe5208f984a818fa6d1ada73d0ad69c3935253",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0b826884a15598981536fc6515f83e55c7ee9345ec10f6c7dc30352d6f679ad"
+        },
+        "nonvacuity": "The index one satisfies the positivity condition, and each larger natural number gives another admissible argument. At every admitted argument the convergent real sum supplies the unique candidate for the real witness.",
+        "preparer": "site-publication-afa9bbf1c3f60d6038839db622be61ce44a8b0cb",
+        "reviewer": "site-review-2rMBDbFFcS0DNgb2bwqG7g-uM6MHXEfjFTstFj3Csho",
+        "source_sha256": "6d9ded354b79eb490000fc6f3c0bcca9acf0ebfc0e9d3d7abfd903f3792e3876",
+        "target_digest": "1be961cc5fdc43228129db0121ae6aa87d101a49f7711b6edd47da23c2dc6f34"
+      },
       "source": {
         "authors": [
           "The Formal Conjectures Authors"
@@ -34,7 +58,7 @@
         "revision": "afa9bbf1c3f60d6038839db622be61ce44a8b0cb",
         "sha256": "6d9ded354b79eb490000fc6f3c0bcca9acf0ebfc0e9d3d7abfd903f3792e3876"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1be961cc5fdc43228129db0121ae6aa87d101a49f7711b6edd47da23c2dc6f34"
     }
   }

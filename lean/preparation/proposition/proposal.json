@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is $\\zeta(2n+1)\\notin\\mathbb{Q}$ for every positive integer $n$?",
+      "id": "positive-indices",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$s=2n+1>1$",
+      "id": "odd-arguments",
+      "lean_fragment": "((2 * n + 1 : ℕ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\zeta$ is the Riemann zeta function. At $s=2n+1>1$ its value is given by the convergent real series $\\sum_{m=1}^{\\infty}m^{-s}$.",
+      "id": "real-series",
+      "lean_fragment": "riemannZeta ((2 * n + 1 : ℕ) : ℂ) = (x : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，是否都有 $\\zeta(2n+1)\\notin\\mathbb{Q}$？",
+      "id": "irrational-value",
+      "lean_fragment": "∃ x : ℝ, Irrational x ∧ riemannZeta ((2 * n + 1 : ℕ) : ℂ) = (x : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\zeta$ 是黎曼 ζ 函数。在 $s=2n+1>1$ 处，其值由收敛的实数级数 $\\sum_{m=1}^{\\infty}m^{-s}$ 给出。",
+      "id": "chinese-definitions",
+      "lean_fragment": "riemannZeta ((2 * n + 1 : ℕ) : ℂ) = (x : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-afa9bbf1c3f60d6038839db622be61ce44a8b0cb",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish irrationality at every odd integer greater than one. A disproof would establish that the value at some odd integer greater than one is rational.",
+      "credit": "The fixed Formal Conjectures entry states this classical question. Roger Apéry proved irrationality at three. Aabir Fauzan proved irrationality at five in a 2026 preprint, and Moritz Firsching formalized that case in Lean. Wadim Zudilin proved that at least one of the values at five, seven, nine, and eleven is irrational. Tanguy Rivoal and the later joint work of Keith Ball and Rivoal established infinitude. Stéphane Fischler improved the asymptotic lower bound for the dimension of the rational span of one and the odd zeta values.",
+      "motivation": "The arithmetic of the Riemann zeta function at odd integers is only partly understood. Knowing individual cases and knowing that infinitely many odd values are irrational still leaves the question of whether a rational odd value can occur.",
+      "statement": "Is $\\zeta(2n+1)\\notin\\mathbb{Q}$ for every positive integer $n$?",
+      "title": "Irrationality of the Riemann zeta function at every odd integer greater than one"
+    },
+    "zh": {
+      "contribution": "证明将确立每个大于一的奇整数处取值的无理性。否证将确立某个大于一的奇整数处的取值是有理数。",
+      "credit": "固定版本的 Formal Conjectures 收录了这个经典问题。罗歇·阿佩里证明了自变量为三时的取值是无理数。阿比尔·福赞在二〇二六年的预印本中证明了自变量为五时的取值是无理数，莫里茨·菲尔申将这一单值结果形式化为 Lean 证明。瓦迪姆·祖迪林证明，在五、七、九和十一这四个自变量对应的取值中，至少有一个是无理数。唐吉·里沃尔以及后来基思·鲍尔与里沃尔的合著工作证明了无理取值有无穷多个。斯特凡·菲施勒提高了单位元与这些取值在有理数域上张成空间维数的渐近下界。",
+      "motivation": "黎曼泽塔函数在奇整数处的算术性质仍有待了解。已有研究证实了个别取值的无理性，也证实了无理取值有无穷多个。是否存在有理的奇整数处取值，仍是一个开放问题。",
+      "statement": "对每个正整数 $n$，是否都有 $\\zeta(2n+1)\\notin\\mathbb{Q}$？",
+      "title": "黎曼泽塔函数在每个大于一的奇整数处的无理性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195626-F0FD-IrrationalityOfAllOddRiemannZetaValues",
+  "review_scope": {
+    "boundary_cases": "The index zero is excluded and would lead to the pole at one. The first admitted index is one, which gives the argument three. Each subsequent index adds two to the argument.",
+    "correspondence": {
+      "conclusion": "For each allowed index, the real number whose complex image equals the zeta value must be irrational.",
+      "correspondence": "The fixed source binds the natural number and its positivity as theorem parameters. The frozen proposition binds them with a universal quantifier and an implication. The explicit natural-to-complex cast preserves the argument, and the explicit real-to-complex cast preserves the equality in the source.",
+      "definitions": "The Riemann zeta function agrees with the Dirichlet series over positive integers at every argument in the stated domain. Its value there is real, and Lean expresses this value through its complex embedding.",
+      "hypotheses": "The condition that n is positive is the only restriction on the natural index. It makes the argument at least three and supplies the convergence condition for the series.",
+      "reviewer": "site-review-2rMBDbFFcS0DNgb2bwqG7g-uM6MHXEfjFTstFj3Csho",
+      "scope": "The universal claim is open in the fixed source. The two identified single values, the result for at least one member of the four-value list, and the infinitude theorem give partial information about the family. Algebraic independence of all odd zeta values would imply the target by restriction to each value.",
+      "source_statement": "The fixed Formal Conjectures file RiemannZetaValues.lean at commit 9bc65daced6ad17f08f3fada894af359ce75c38b states irrational_odd at lines 68–74 for every positive natural index."
+    },
+    "dependencies": "The frozen file imports Mathlib. The correspondence uses Mathlib's zeta series identity on the half-plane with real part greater than one, the natural and real casts into the complex numbers, and the real predicate Irrational.",
+    "domains": "The index is a natural number, the argument and function value are interpreted in the complex numbers, and the witness is a real number outside the image of the rational numbers.",
+    "nonvacuity": "The index one satisfies the positivity condition, and each larger natural number gives another admissible argument. At every admitted argument the convergent real sum supplies the unique candidate for the real witness.",
+    "preparer": "site-publication-afa9bbf1c3f60d6038839db622be61ce44a8b0cb",
+    "reviewer": "site-review-2rMBDbFFcS0DNgb2bwqG7g-uM6MHXEfjFTstFj3Csho",
+    "source_sha256": "6d9ded354b79eb490000fc6f3c0bcca9acf0ebfc0e9d3d7abfd903f3792e3876",
+    "target_digest": "1be961cc5fdc43228129db0121ae6aa87d101a49f7711b6edd47da23c2dc6f34"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "The Formal Conjectures Authors"
+    ],
+    "locator": "Particular values of the Riemann zeta function, irrational_odd, lines 68–74",
+    "path": "README.md",
+    "prior_credit": "Classical question with historical proposer unverified. Apéry proved the value at three irrational. Rivoal and Ball proved infinitude. Zudilin proved a four-value disjunction. Fauzan and Firsching give a written proof and a Lean formalization, respectively, of the value at five.",
+    "revision": "afa9bbf1c3f60d6038839db622be61ce44a8b0cb",
+    "sha256": "6d9ded354b79eb490000fc6f3c0bcca9acf0ebfc0e9d3d7abfd903f3792e3876"
+  },
+  "source_digest": "6d9ded354b79eb490000fc6f3c0bcca9acf0ebfc0e9d3d7abfd903f3792e3876",
+  "sources": {
+    "README.md": {
+      "sha256": "6d9ded354b79eb490000fc6f3c0bcca9acf0ebfc0e9d3d7abfd903f3792e3876"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 0 < n → ∃ x : ℝ, Irrational x ∧ riemannZeta ((2 * n + 1 : ℕ) : ℂ) = (x : ℂ)\n)\n",
+    "state": "preparing",
+    "target_digest": "1be961cc5fdc43228129db0121ae6aa87d101a49f7711b6edd47da23c2dc6f34"
+  },
+  "target_id": "proposition"
+}
