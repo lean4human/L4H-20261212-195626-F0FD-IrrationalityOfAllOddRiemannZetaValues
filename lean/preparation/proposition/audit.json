@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index zero gives the excluded argument one, while the index one gives the admitted argument three.",
+      "clause": "positive-indices",
+      "conclusion": "The universal statement requires an irrational zeta value separately at every admissible index.",
+      "definitions": "Positive integers in this indexing are the natural numbers starting at one.",
+      "dependencies": "Universal introduction and the positivity implication encode the two parameters of the fixed upstream declaration.",
+      "hypotheses": "The inequality zero less than n precedes the whole existential conclusion in the Lean implication.",
+      "nonvacuity": "The positivity condition holds at one and at every larger natural number.",
+      "quantifiers": "The phrase for every positive integer n gives a universal quantifier over natural numbers satisfying zero less than n.",
+      "scope_and_credit": "The full quantifier is stated by Formal Conjectures in irrational_odd. The original historical proposer is unverified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arguments three and five arise at the first two admitted indices, and every step increases the argument by two.",
+      "clause": "odd-arguments",
+      "conclusion": "For an odd integer s greater than one, the integer obtained by subtracting one from s and dividing by two is its unique positive index.",
+      "definitions": "Natural multiplication by two followed by addition of one produces the odd argument. The natural-to-complex cast maps that integer to a complex number with zero imaginary part.",
+      "dependencies": "The natural-to-complex cast preserves addition, multiplication, and the unit, so the explicit cast gives the argument in the fixed upstream declaration.",
+      "hypotheses": "The surrounding positivity condition gives an argument of at least three, so its real part is greater than one.",
+      "nonvacuity": "The indexing bijection contains infinitely many admissible arguments.",
+      "quantifiers": "The expression two times n plus one is evaluated for each index bound by the outer universal quantifier.",
+      "scope_and_credit": "Apéry's result at three establishes the first instance. Fauzan's theorem establishes the instance at five, and Firsching's fixed Lean declaration Apery.irrational_five has that same single argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summation starts with the term one at index one. The same series at argument one would be harmonic and divergent.",
+      "clause": "real-series",
+      "conclusion": "The Dirichlet-series identity gives the complex embedding of the real sum as the value of riemannZeta.",
+      "definitions": "Mathlib's riemannZeta is the complex Riemann zeta function. The real series uses the reciprocal of the positive integer summation index raised to the argument.",
+      "dependencies": "Mathlib's zeta_eq_tsum_one_div_nat_add_one_cpow identifies the series on the half-plane with real part greater than one. The complex embedding of the reals respects this convergent sum.",
+      "hypotheses": "Every admitted exponent is at least three, which ensures absolute convergence of the corresponding p-series.",
+      "nonvacuity": "The convergent real series supplies a real value for every admitted argument independently of the question of rationality.",
+      "quantifiers": "For each admissible exponent, the Dirichlet series sums over all positive natural numbers.",
+      "scope_and_credit": "This is the standard defining series in its region of convergence, also used for the odd arguments in the introduction to Rivoal's 2000 note.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An irrationality theorem at three verifies the index one instance. A rational value at any allowed index would refute the universal assertion.",
+      "clause": "irrational-value",
+      "conclusion": "Injectivity of the real-to-complex embedding makes the real witness unique. The conjunction says precisely that the real zeta value at the selected argument is irrational.",
+      "definitions": "For a real number x, Irrational x expresses exclusion from the image of the rational numbers in the reals.",
+      "dependencies": "The clause uses Mathlib's Irrational predicate and injectivity of the real-to-complex cast.",
+      "hypotheses": "The positivity of n gives a convergent real series at its zeta argument, so the real-valued rationality question is well-defined.",
+      "nonvacuity": "The equality to the complex zeta value determines the witness, so the existential claim cannot be satisfied by choosing an unrelated irrational real.",
+      "quantifiers": "The Chinese question asks about every positive index. Lean places the universal quantifier over that index outside the existential real witness used to express its zeta value.",
+      "scope_and_credit": "Zudilin's Theorem 3 on printed page 284 gives an existential disjunction over the values at five, seven, nine, and eleven. The individual result at five separately implies that disjunction. Rivoal's Theorem 1 and the Ball–Rivoal theorem give unbounded growth of the rational span, which implies infinitely many irrational values because all rational values lie in the span of one. Fischler's Theorem 1 strengthens the dimension bound. These family results leave the universal irrationality assertion open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admitted exponents start at three. Thus the Chinese definition uses the convergent series throughout the domain of the question.",
+      "clause": "chinese-definitions",
+      "conclusion": "The Chinese definition identifies the real zeta value with the real series sum and hence with the unique real preimage of the Lean complex value.",
+      "definitions": "The summation variable ranges from one to infinity and the exponent is the negative of the selected argument. This expresses the same reciprocals as the English definition.",
+      "dependencies": "The natural-power case of the zeta series identity and the real-to-complex embedding justify this reading of the complex equality.",
+      "hypotheses": "The displayed inequality in the Chinese text holds for every positive index used by the Lean target.",
+      "nonvacuity": "At the first exponent the series is the sum of reciprocal cubes, which converges.",
+      "quantifiers": "The Chinese assumption describes the same series for each admissible exponent in the Chinese question.",
+      "scope_and_credit": "The translated assumptions specify the same function and convergence domain. The algebraic independence conjecture described by Lai would force each of these real values to be transcendental and therefore irrational.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0b826884a15598981536fc6515f83e55c7ee9345ec10f6c7dc30352d6f679ad",
+  "repository": "lean4human/L4H-20261212-195626-F0FD-IrrationalityOfAllOddRiemannZetaValues",
+  "reviewer_operation": "site-review-2rMBDbFFcS0DNgb2bwqG7g-uM6MHXEfjFTstFj3Csho",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed Formal Conjectures declaration irrational_odd at lines 68–74 states the whole universal assertion and labels it open. Every odd integer greater than one is uniquely of the form two times a positive natural number plus one. For every such argument the zeta series converges in the reals, so its sum is the unique real witness to the complex equality. Irrationality of that witness is equivalent to the zeta value being outside the rationals. Consequently a proof answers the whole question affirmatively, and a negation implies a rational zeta value at an admitted odd integer.",
+  "source_digest": "6d9ded354b79eb490000fc6f3c0bcca9acf0ebfc0e9d3d7abfd903f3792e3876",
+  "target_id": "proposition"
+}
