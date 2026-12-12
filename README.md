@@ -1,3 +1,19 @@
+# Irrationality of the Riemann zeta function at every odd integer greater than one
+
+## Original statement
+
+Is $\zeta(2n+1)\notin\mathbb{Q}$ for every positive integer $n$?
+
+## Source or original work
+
+Formal Conjectures, Particular values of the Riemann zeta function, the assertion for all odd arguments.
+
+## Definitions and assumptions
+
+$\zeta$ is the Riemann zeta function. At $s=2n+1>1$ its value is given by the convergent real series $\sum_{m=1}^{\infty}m^{-s}$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
