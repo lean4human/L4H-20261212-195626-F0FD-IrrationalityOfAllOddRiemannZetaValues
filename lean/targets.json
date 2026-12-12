@@ -31,8 +31,8 @@
         "locator": "Particular values of the Riemann zeta function, irrational_odd, lines 68–74",
         "path": "README.md",
         "prior_credit": "Classical question with historical proposer unverified. Apéry proved the value at three irrational. Rivoal and Ball proved infinitude. Zudilin proved a four-value disjunction. Fauzan and Firsching give a written proof and a Lean formalization, respectively, of the value at five.",
-        "revision": "4a824cfa9ff616af666eaac7fe287667d2bfc919",
-        "sha256": "349da2ee0874e2185076cc65662b5f2da01b30ff88005b101bb75f7d14483632"
+        "revision": "afa9bbf1c3f60d6038839db622be61ce44a8b0cb",
+        "sha256": "6d9ded354b79eb490000fc6f3c0bcca9acf0ebfc0e9d3d7abfd903f3792e3876"
       },
       "state": "preparing",
       "target_digest": "1be961cc5fdc43228129db0121ae6aa87d101a49f7711b6edd47da23c2dc6f34"
